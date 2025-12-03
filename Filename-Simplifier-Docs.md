@@ -3,7 +3,9 @@ The Filename Simplifier Script is a utility designed to clean up cluttered filen
 
 ***
 
-## What problem does it solve?
+## User Summary
+
+### What problem does it solve?
 Downloaded files often come with messy names like:
 - image-hawaii-401fa.jpg
 - sample_4d16df423d20b1edb0e4c456c7aaf4cf3f94c1.jpg
@@ -17,8 +19,8 @@ Common download-related terms (e.g., `image`, `sample`, `download`, `file`, `max
 
 Also delete Redundant separators like `_` and `-` (e,g., `__example-file__name--` → `example-file_name`)
 
-## What does the script do?
-When you add the directory path
+### What does the script do?
+When you add the directory path;
 
 1. Scans all files of folder and take their name
 
@@ -26,8 +28,24 @@ When you add the directory path
 
 3. Renames the file with a simplified name
 
-4. If the new filename its empty or exist any conflict, it create another
+4. If the **new filename** its empty or exist any conflict, it create another
 
-5. It check if the new filename exists for no get collision with others, if happens return to the previous step
+5. It check if the **new filename** exists for no get collision with others, if happens return to the previous step
 
+⚠️ Important Disclaimer
+Renaming files may break links in programs that rely on the original filename. For example, if you had `image-hawaii-401fa.jpg` linked in Photoshop, after renaming it to `hawaii.jpg`, Photoshop will no longer find the file—you’ll need to relink it manually.
 
+### What does it NOT do?
+❌ It does not modify the file content
+❌ It does not move or delete files
+❌ Does not share your information with others
+✅ It only changes the filename
+
+## Technical Summary
+
+This script uses Python to process filenames based on two main heuristics:
+
+1. Hexadecimal detection Many websites append long hex strings as unique identifiers. These are detected using a regex pattern:
+```
+r"[a-f0-9]{5,}"
+```
